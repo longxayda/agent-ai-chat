@@ -1,0 +1,2672 @@
+app:
+  description: Chatbot trích nguồn + Phân loại kiến thức theo lớp (10,11,12)
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 'Question Classifier + Knowledge + Chatbot '
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.8@aae2be0913b8c6f0b80cff58e08d7a8b4c214569b41778413fcaea204561ff16
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 200
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1711528709608-1711528737066-17702813870280-target
+      selected: false
+      source: '1711528709608'
+      sourceHandle: '1711528737066'
+      target: '17702813870280'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17702813870280-source-17702814644020-target
+      selected: false
+      source: '17702813870280'
+      sourceHandle: source
+      target: '17702814644020'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17702814644020-source-17702814840210-target
+      selected: false
+      source: '17702814644020'
+      sourceHandle: source
+      target: '17702814840210'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: loop
+      id: 1711528709608-1711528736036-1771152486757-target
+      selected: false
+      source: '1711528709608'
+      sourceHandle: '1711528736036'
+      target: '1771152486757'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        sourceType: loop-start
+        targetType: knowledge-retrieval
+      id: 1771152486757start-source-1771153136995-target
+      selected: false
+      source: 1771152486757start
+      sourceHandle: source
+      target: '1771153136995'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1771153136995-source-1771153591427-target
+      selected: false
+      source: '1771153136995'
+      sourceHandle: source
+      target: '1771153591427'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        sourceType: llm
+        targetType: llm
+      id: 1771153591427-source-1771153881416-target
+      selected: false
+      source: '1771153591427'
+      sourceHandle: source
+      target: '1771153881416'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        sourceType: llm
+        targetType: if-else
+      id: 1771153881416-source-1771161184628-target
+      selected: false
+      source: '1771153881416'
+      sourceHandle: source
+      target: '1771161184628'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        sourceType: if-else
+        targetType: llm
+      id: 1771161184628-false-1771161684500-target
+      selected: false
+      source: '1771161184628'
+      sourceHandle: 'false'
+      target: '1771161684500'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        sourceType: llm
+        targetType: assigner
+      id: 1771161684500-source-1771161784067-target
+      selected: false
+      source: '1771161684500'
+      sourceHandle: source
+      target: '1771161784067'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: answer
+      id: 1771152486757-source-1771162429572-target
+      selected: false
+      source: '1771152486757'
+      sourceHandle: source
+      target: '1771162429572'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        sourceType: if-else
+        targetType: llm
+      id: 1771161184628-false-1771163391487-target
+      selected: false
+      source: '1771161184628'
+      sourceHandle: 'false'
+      target: '1771163391487'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        sourceType: llm
+        targetType: assigner
+      id: 1771163391487-source-1771161784067-target
+      selected: false
+      source: '1771163391487'
+      sourceHandle: source
+      target: '1771161784067'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        sourceType: loop-start
+        targetType: knowledge-retrieval
+      id: 1771170211639start-source-1771170211639017711702116390-target
+      selected: false
+      source: 1771170211639start
+      sourceHandle: source
+      target: '1771170211639017711702116390'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1771170211639017711702116390-source-1771170211639017711702116391-target
+      selected: false
+      source: '1771170211639017711702116390'
+      sourceHandle: source
+      target: '1771170211639017711702116391'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        sourceType: llm
+        targetType: llm
+      id: 1771170211639017711702116391-source-1771170211639017711702116392-target
+      selected: false
+      source: '1771170211639017711702116391'
+      sourceHandle: source
+      target: '1771170211639017711702116392'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        sourceType: llm
+        targetType: if-else
+      id: 1771170211639017711702116392-source-1771170211639017711702116393-target
+      selected: false
+      source: '1771170211639017711702116392'
+      sourceHandle: source
+      target: '1771170211639017711702116393'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        sourceType: if-else
+        targetType: llm
+      id: 1771170211639017711702116393-false-1771170211639017711702116394-target
+      selected: false
+      source: '1771170211639017711702116393'
+      sourceHandle: 'false'
+      target: '1771170211639017711702116394'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        sourceType: if-else
+        targetType: llm
+      id: 1771170211639017711702116393-false-1771170211639017711702116396-target
+      selected: false
+      source: '1771170211639017711702116393'
+      sourceHandle: 'false'
+      target: '1771170211639017711702116396'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        sourceType: llm
+        targetType: assigner
+      id: 1771170211639017711702116396-source-1771170211639017711702116395-target
+      selected: false
+      source: '1771170211639017711702116396'
+      sourceHandle: source
+      target: '1771170211639017711702116395'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: answer
+      id: 17711702116390-source-17711702802200-target
+      selected: false
+      source: '17711702116390'
+      sourceHandle: source
+      target: '17711702802200'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: loop
+      id: 1711528709608-1711528736549-17711702116390-target
+      selected: false
+      source: '1711528709608'
+      sourceHandle: '1711528736549'
+      target: '17711702116390'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        sourceType: llm
+        targetType: assigner
+      id: 1771170211639017711702116394-source-1771170211639017711702116395-target
+      selected: false
+      source: '1771170211639017711702116394'
+      sourceHandle: source
+      target: '1771170211639017711702116395'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        sourceType: loop-start
+        targetType: knowledge-retrieval
+      id: 1771172793359start-source-1771172793359017711727933590-target
+      source: 1771172793359start
+      sourceHandle: source
+      target: '1771172793359017711727933590'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1771172793359017711727933590-source-1771172793359017711727933591-target
+      source: '1771172793359017711727933590'
+      sourceHandle: source
+      target: '1771172793359017711727933591'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        sourceType: llm
+        targetType: llm
+      id: 1771172793359017711727933591-source-1771172793359017711727933592-target
+      source: '1771172793359017711727933591'
+      sourceHandle: source
+      target: '1771172793359017711727933592'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        sourceType: llm
+        targetType: if-else
+      id: 1771172793359017711727933592-source-1771172793359017711727933593-target
+      source: '1771172793359017711727933592'
+      sourceHandle: source
+      target: '1771172793359017711727933593'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        sourceType: llm
+        targetType: assigner
+      id: 1771172793359017711727933594-source-1771172793359017711727933595-target
+      source: '1771172793359017711727933594'
+      sourceHandle: source
+      target: '1771172793359017711727933595'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        sourceType: llm
+        targetType: assigner
+      id: 1771172793359017711727933596-source-1771172793359017711727933595-target
+      source: '1771172793359017711727933596'
+      sourceHandle: source
+      target: '1771172793359017711727933595'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        sourceType: if-else
+        targetType: llm
+      id: 1771172793359017711727933593-false-1771172793359017711727933594-target
+      source: '1771172793359017711727933593'
+      sourceHandle: 'false'
+      target: '1771172793359017711727933594'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        sourceType: if-else
+        targetType: llm
+      id: 1771172793359017711727933593-false-1771172793359017711727933596-target
+      source: '1771172793359017711727933593'
+      sourceHandle: 'false'
+      target: '1771172793359017711727933596'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: loop
+      id: 1711528709608-1770049626571-17711727933590-target
+      source: '1711528709608'
+      sourceHandle: '1770049626571'
+      target: '17711727933590'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: answer
+      id: 17711727933590-source-17711728726330-target
+      source: '17711727933590'
+      sourceHandle: source
+      target: '17711728726330'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        sourceType: if-else
+        targetType: assigner
+      id: 1771172793359017711727933593-true-1771175141803-target
+      source: '1771172793359017711727933593'
+      sourceHandle: 'true'
+      target: '1771175141803'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        sourceType: assigner
+        targetType: assigner
+      id: 1771172793359017711727933595-source-1771176024281-target
+      source: '1771172793359017711727933595'
+      sourceHandle: source
+      target: '1771176024281'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        sourceType: if-else
+        targetType: assigner
+      id: 1771170211639017711702116393-true-1771176478113-target
+      source: '1771170211639017711702116393'
+      sourceHandle: 'true'
+      target: '1771176478113'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        sourceType: assigner
+        targetType: assigner
+      id: 1771170211639017711702116395-source-1771176654922-target
+      source: '1771170211639017711702116395'
+      sourceHandle: source
+      target: '1771176654922'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        sourceType: if-else
+        targetType: assigner
+      id: 1771161184628-true-1771176765417-target
+      source: '1771161184628'
+      sourceHandle: 'true'
+      target: '1771176765417'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        sourceType: assigner
+        targetType: assigner
+      id: 1771161784067-source-1771176858986-target
+      source: '1771161784067'
+      sourceHandle: source
+      target: '1771176858986'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        sourceType: assigner
+        targetType: loop-end
+      id: 1771175141803-source-1771177567157-target
+      source: '1771175141803'
+      sourceHandle: source
+      target: '1771177567157'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        sourceType: assigner
+        targetType: loop-end
+      id: 1771176478113-source-1771177584103-target
+      source: '1771176478113'
+      sourceHandle: source
+      target: '1771177584103'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        sourceType: assigner
+        targetType: loop-end
+      id: 1771176765417-source-1771177593096-target
+      source: '1771176765417'
+      sourceHandle: source
+      target: '1771177593096'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1711528708197-source-17723634762510-target
+      source: '1711528708197'
+      sourceHandle: source
+      target: '17723634762510'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: question-classifier
+      id: 17723634762510-source-1711528709608-target
+      source: '17723634762510'
+      sourceHandle: source
+      target: '1711528709608'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: Define the initial parameters for launching a workflow
+        selected: false
+        title: Start
+        type: start
+        variables: []
+      height: 116
+      id: '1711528708197'
+      position:
+        x: 122.28152792802325
+        y: 55.68676679052942
+      positionAbsolute:
+        x: 122.28152792802325
+        y: 55.68676679052942
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        classes:
+        - id: '1711528736036'
+          name: Câu hỏi về kiến thức lớp 10
+        - id: '1711528736549'
+          name: Câu hỏi về kiến thức lớp 11
+        - id: '1770049626571'
+          name: Câu hỏi về kiến thức lớp 12
+        - id: '1711528737066'
+          name: Câu hỏi khác
+        desc: 'Define the classification conditions of user questions, LLM can define
+          how the conversation progresses based on the classification description. '
+        instructions: ''
+        model:
+          completion_params:
+            frequency_penalty: 0
+            max_tokens: 512
+            presence_penalty: 0
+            response_format: json_object
+            temperature: 0.7
+            top_p: 1
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        query_variable_selector:
+        - '17723634762510'
+        - text
+        selected: false
+        title: Question Classifier
+        topics: []
+        type: question-classifier
+      height: 321
+      id: '1711528709608'
+      position:
+        x: 362.5
+        y: 434.249831850232
+      positionAbsolute:
+        x: 362.5
+        y: 434.249831850232
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - 4tlbED1J3+Qbi1IB02x5m1jWmDqL1Ff5yUH3XoH16YeaLzddA7Muq96E8Svo0uv8
+        desc: Retrieval knowledge Lớp 12
+        multiple_retrieval_config:
+          reranking_enable: false
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1711528708197'
+        - sys.query
+        retrieval_mode: single
+        selected: false
+        single_retrieval_config:
+          model:
+            completion_params: {}
+            mode: chat
+            name: gpt-3.5-turbo
+            provider: openai
+        title: Kiến thức chung
+        type: knowledge-retrieval
+      height: 117
+      id: '17702813870280'
+      position:
+        x: 741.7521051317883
+        y: 1520.5143275813853
+      positionAbsolute:
+        x: 741.7521051317883
+        y: 1520.5143275813853
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '17702813870280'
+          - result
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            frequency_penalty: 0
+            max_tokens: 512
+            presence_penalty: 0
+            response_format: text
+            temperature: 0
+            top_p: 1
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 10a8ed33-8934-48fb-b46e-17d09fad3726
+          role: system
+          text: 'Use the following context as your learned knowledge, inside <context></context>
+            XML tags.
+
+            <context>
+
+            {{#context#}}
+
+            </context>
+
+            When answer to user:
+
+            - If you don''t know, just say that you don''t know.
+
+            - If you don''t know when you are not sure, ask for clarification.
+
+            Avoid mentioning that you obtained the information from the context.
+
+            And answer according to the language of the user''s question.'
+        selected: false
+        title: LLM Chung
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '17702814644020'
+      position:
+        x: 1161.8906148933886
+        y: 1520.5143275813853
+      positionAbsolute:
+        x: 1161.8906148933886
+        y: 1520.5143275813853
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#17702814644020.text#}}'
+        desc: ''
+        selected: false
+        title: Answer 5
+        type: answer
+        variables:
+        - value_selector:
+          - '1711528815414'
+          - text
+          variable: text
+      height: 101
+      id: '17702814840210'
+      position:
+        x: 1554.9580305647842
+        y: 1542.2840552474754
+      positionAbsolute:
+        x: 1554.9580305647842
+        y: 1542.2840552474754
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        break_conditions:
+        - comparison_operator: ≥
+          id: d8283cec-4703-4618-84d9-b9807633fa5e
+          value: '2'
+          varType: number
+          variable_selector:
+          - '1771152486757'
+          - loop_count
+        error_handle_mode: terminated
+        height: 443
+        logical_operator: and
+        loop_count: 100
+        loop_variables:
+        - id: 9fc4fcd3-baa6-43f1-9a4f-e391660abb8f
+          label: loop_count
+          value: '1'
+          value_type: constant
+          var_type: number
+        - id: 72a6c75b-ab33-4f19-adce-ddcfa2d08322
+          label: refined_query
+          value:
+          - '17723634762510'
+          - text
+          value_type: variable
+          var_type: string
+        - id: c92f4797-6ca4-4a12-9cb1-4e51cf01b8f6
+          label: answer
+          value: no answer
+          value_type: constant
+          var_type: string
+        - id: b851daf0-a629-47ca-bd3d-76e625bfd69c
+          label: final_query
+          value:
+          - '17723634762510'
+          - text
+          value_type: variable
+          var_type: string
+        - id: 1f54de72-9e04-4d44-9777-84a4673b4e50
+          label: final_answer
+          value: no answer
+          value_type: constant
+          var_type: string
+        selected: false
+        start_node_id: 1771152486757start
+        title: LOOP LOP 10
+        type: loop
+        width: 1282
+      height: 443
+      id: '1771152486757'
+      position:
+        x: 741.7521051317883
+        y: -89.3981144584328
+      positionAbsolute:
+        x: 741.7521051317883
+        y: -89.3981144584328
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1282
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1771152486757start
+      parentId: '1771152486757'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 765.7521051317883
+        y: -21.3981144584328
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        dataset_ids:
+        - 5j5qk55LlHH0Bw1z12nLY0+7z2NfAXbB+ufKvQr2Rn2yEyw3ZLHjTySFQVW0ypq+
+        desc: Câu hỏi sâu sắc hơn => thông tin thông minh hơn
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: text-embedding-3-small
+              embedding_provider_name: langgenius/openai/openai
+              vector_weight: 0.7
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1771152486757'
+        - refined_query
+        retrieval_mode: multiple
+        selected: false
+        title: Kien Thuc Lop 10
+        type: knowledge-retrieval
+      height: 133
+      id: '1771153136995'
+      parentId: '1771152486757'
+      position:
+        x: 101.24717976627517
+        y: 65
+      positionAbsolute:
+        x: 842.9992848980635
+        y: -24.3981144584328
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1771153136995'
+          - result
+        desc: Context từ Query refined => câu trả lời
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        model:
+          completion_params:
+            response_format: text
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 84fc81ce-eac8-40b8-8107-4cf9549c8462
+          role: system
+          text: "Bạn là tác tử tạo bản nháp câu trả lời trong hệ Agentic RAG giáo\
+            \ dục.\n\nNgữ cảnh kiến thức:\n<context>\n{{#context#}}\n</context>\n\n\
+            Câu hỏi của người dùng:\n{{#1771152486757.refined_query#}}\n\nNhiệm vụ:\n\
+            - Viết một bản nháp câu trả lời dựa CHỈ trên nội dung trong ngữ cảnh.\n\
+            - Trình bày rõ ràng, mạch lạc, đúng trọng tâm câu hỏi.\n- Ưu tiên giải\
+            \ thích hơn là kết luận ngắn gọn.\n- Có thể liệt kê ý, nhưng không cần\
+            \ văn phong hoàn chỉnh.\n\nRàng buộc bắt buộc:\n- KHÔNG sử dụng kiến thức\
+            \ ngoài ngữ cảnh.\n- KHÔNG suy đoán hoặc tự bổ sung thông tin.\n- Nếu\
+            \ ngữ cảnh không đủ để trả lời, hãy nói rõ: \"Tài liệu hiện có chưa đủ\
+            \ để trả lời đầy đủ câu hỏi này.\"\n- KHÔNG đề cập đến việc bạn sử dụng\
+            \ ngữ cảnh hay tài liệu.\n- KHÔNG xin lỗi, KHÔNG hỏi lại người dùng.\n\
+            \nMục đích của bản nháp:\n- Bản nháp này sẽ được một tác tử khác đánh\
+            \ giá và chấm điểm,\n  vì vậy ưu tiên tính trung thực và bám sát tài liệu\
+            \ hơn là sự trôi chảy ngôn ngữ.\n"
+        selected: false
+        title: Draft Answer Lop 10
+        type: llm
+        vision:
+          enabled: false
+      height: 115
+      id: '1771153591427'
+      parentId: '1771152486757'
+      position:
+        x: 69.62377449864812
+        y: 283.59625717766465
+      positionAbsolute:
+        x: 811.3758796304364
+        y: 194.19814271923184
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1771153136995'
+          - result
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 57120302-11c7-4de5-bb64-7b0337f37ea8
+          role: system
+          text: "Bạn là agent đánh giá câu trả lời của hệ RAG giáo dục.\n\nCâu hỏi\
+            \ gốc của học sinh:\n{{{#sys.query#}}}\n\nCâu hỏi đã được tinh chỉnh:\n\
+            {{{#1771152486757.refined_query#}}}\n\nTài liệu truy hồi:\n{{#context#}}\n\
+            \nCâu trả lời dự thảo:\n{{#1771153591427.text#}}\n\nHãy đánh giá theo\
+            \ các tiêu chí:\n1. Relevance (0–10): mức độ liên quan tài liệu\n2. Completeness\
+            \ (0–10): trả lời đủ ý chưa\n3. Hallucination (0–10): mức độ suy đoán\
+            \ / không có trong tài liệu\n\nQuy tắc:\n- Hallucination ≥ 3 → FAIL\n\
+            - Relevance < 7 → FAIL\n- Completeness < 7 → FAIL\n\nTrả về JSON CHUẨN:\n\
+            \n{\n  \"relevance\": number,\n  \"completeness\": number,\n  \"hallucination\"\
+            : number,\n  \"decision\": \"PASS\" | \"RETRY\",\n  \"reason\": \"giải\
+            \ thích ngắn gọn\"\n}\n"
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              completeness:
+                type: number
+              decision:
+                enum:
+                - PASS
+                - RETRY
+                type: string
+              hallucination:
+                type: number
+              reason:
+                type: string
+              relevance:
+                type: number
+            required: []
+            type: object
+        structured_output_enabled: true
+        title: Tự Đánh Giá Lớp 10
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1771153881416'
+      parentId: '1771152486757'
+      position:
+        x: 409.39246188743596
+        y: 69.57369530786616
+      positionAbsolute:
+        x: 1151.1445670192243
+        y: -19.82441915056664
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: f791a5a3-eca7-4c9f-84ed-5bfb5c235210
+            value: PASS
+            varType: string
+            variable_selector:
+            - '1771153881416'
+            - structured_output
+            - decision
+          id: 'true'
+          logical_operator: and
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        selected: false
+        title: PASS/RETRY
+        type: if-else
+      height: 123
+      id: '1771161184628'
+      parentId: '1771152486757'
+      position:
+        x: 385.63753315914005
+        y: 275.7277806383338
+      positionAbsolute:
+        x: 1127.3896382909284
+        y: 186.32966617990098
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Nếu câu trả lời chưa đủ thuyết phục, thì dùng Nâng cao câu hỏi
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: a02c12c7-e83a-4c2c-9fc7-1cbc5171df88
+          role: system
+          text: 'Câu hỏi ban đầu:
+
+            {{#sys.query#}}
+
+
+            Câu hỏi tăng cường lần {{#1771152486757.loop_count#}}:
+
+            {{#1771152486757.refined_query#}}
+
+
+            Lý do thất bại:
+
+            {{#1771153881416.structured_output.reason#}}
+
+
+            Hãy viết lại câu hỏi rõ ràng hơn để truy hồi tài liệu tốt hơn, ưu tiên
+            nâng cấp câu hỏi tăng cường.
+
+            Chỉ trả về 1 câu hỏi.'
+        selected: false
+        structured_output_enabled: false
+        title: Nâng Cao Câu Hỏi
+        type: llm
+        vision:
+          enabled: false
+      height: 131
+      id: '1771161684500'
+      parentId: '1771152486757'
+      position:
+        x: 700.3105133395356
+        y: 65
+      positionAbsolute:
+        x: 1442.062618471324
+        y: -24.3981144584328
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: Nếu retry, loop +1, query được refined bằng query từ Nâng cao câu hỏi
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771161684500'
+          - text
+          variable_selector:
+          - '1771152486757'
+          - refined_query
+          write_mode: over-write
+        - input_type: constant
+          operation: +=
+          value: 1
+          variable_selector:
+          - '1771152486757'
+          - loop_count
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771163391487'
+          - text
+          variable_selector:
+          - '1771152486757'
+          - answer
+          write_mode: over-write
+        loop_id: '1771152486757'
+        selected: false
+        title: Variable Assigner
+        type: assigner
+        version: '2'
+      height: 179
+      id: '1771161784067'
+      parentId: '1771152486757'
+      position:
+        x: 989.8821105271634
+        y: 65
+      positionAbsolute:
+        x: 1731.6342156589517
+        y: -24.3981144584328
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        answer: 'Câu hỏi GỐC:
+
+          {{#sys.query#}}
+
+          Câu hỏi cuối cùng:
+
+          {{#1771152486757.final_query#}}
+
+          Câu TL cuối cùng:
+
+          {{#1771152486757.final_answer#}}
+
+          Số lần tự đánh giá: {{#1771152486757.loop_count#}}'
+        selected: false
+        title: Trả lời Cuối lớp 10
+        type: answer
+        variables: []
+      height: 204
+      id: '1771162429572'
+      position:
+        x: 2144.6676707389647
+        y: 76.68676679052942
+      positionAbsolute:
+        x: 2144.6676707389647
+        y: 76.68676679052942
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 0ca8fa6b-3280-4473-a90f-8f30c7b49b23
+          role: system
+          text: 'Câu hỏi ban đầu:
+
+            {{#sys.query#}}
+
+
+            Câu hỏi tăng cường:
+
+            {{#1771152486757.refined_query#}}
+
+
+            Lý do thất bại:
+
+            {{#1771153881416.structured_output.reason#}}
+
+
+            câu Trả lời phác thảo:
+
+            {{#1771152486757.answer#}}
+
+
+            Dựa trên kết quả truy hồi và phân tích thông tin, hãy xây dựng một bản
+            phân tích toàn diện hơn về chủ đề được đặt ra.
+
+            Phân tích cần làm rõ các nội dung quan trọng, những nhận định và kết luận
+            chính, đồng thời chỉ ra các vấn đề còn chưa đầy đủ hoặc còn tồn tại sự
+            không chắc chắn (nếu có).
+
+            Các lập luận phải bám sát nội dung tài liệu đã truy hồi, tránh suy đoán
+            chủ quan. Khi cần thiết, hãy nêu rõ nguồn hoặc căn cứ thông tin.
+
+            Bài phân tích cần được trình bày chi tiết, có chiều sâu, logic rõ ràng
+            và mang tính tổng hợp cao. Độ dài văn bản dự kiến tương đối lớn nhằm đảm
+            bảo phản ánh đầy đủ nội dung của chủ đề.'
+        selected: false
+        title: Nâng Cao Câu Trả Lời
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1771163391487'
+      parentId: '1771152486757'
+      position:
+        x: 692.0270440871052
+        y: 205.60871800155903
+      positionAbsolute:
+        x: 1433.7791492188935
+        y: 116.21060354312623
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        break_conditions:
+        - comparison_operator: ≥
+          id: d8283cec-4703-4618-84d9-b9807633fa5e
+          value: '2'
+          varType: number
+          variable_selector:
+          - '17711702116390'
+          - loop_count
+        error_handle_mode: terminated
+        height: 475
+        logical_operator: and
+        loop_count: 100
+        loop_variables:
+        - id: 9fc4fcd3-baa6-43f1-9a4f-e391660abb8f
+          label: loop_count
+          value: '1'
+          value_type: constant
+          var_type: number
+        - id: 72a6c75b-ab33-4f19-adce-ddcfa2d08322
+          label: refined_query
+          value:
+          - '17723634762510'
+          - text
+          value_type: variable
+          var_type: string
+        - id: c92f4797-6ca4-4a12-9cb1-4e51cf01b8f6
+          label: answer
+          value: no answer
+          value_type: constant
+          var_type: string
+        - id: 605d8a02-6dae-436c-950c-edb7d1094f6b
+          label: final_query
+          value:
+          - '17723634762510'
+          - text
+          value_type: variable
+          var_type: string
+        - id: a4e97a9c-3300-4dcf-93a3-03804b2dfb28
+          label: final_answer
+          value: no answer
+          value_type: constant
+          var_type: string
+        selected: false
+        start_node_id: 1771170211639start
+        title: LOOP LOP 11
+        type: loop
+        width: 1292
+      height: 475
+      id: '17711702116390'
+      position:
+        x: 741.7521051317883
+        y: 428.78235564967474
+      positionAbsolute:
+        x: 741.7521051317883
+        y: 428.78235564967474
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1292
+      zIndex: 1
+    - data:
+        dataset_ids:
+        - 1gH7Z8KEslPjzeIrKDTDf5E2RtUtrfIzuVVqZTTfsnMXLqPTYALO2KPywQi+rtni
+        desc: Câu hỏi sâu sắc hơn => thông tin thông minh hơn
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: text-embedding-3-small
+              embedding_provider_name: langgenius/openai/openai
+              vector_weight: 0.7
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '17711702116390'
+        - refined_query
+        retrieval_mode: multiple
+        selected: false
+        title: KIEN THUC LOP 11
+        type: knowledge-retrieval
+      height: 133
+      id: '1771170211639017711702116390'
+      parentId: '17711702116390'
+      position:
+        x: 101.24717976627517
+        y: 65
+      positionAbsolute:
+        x: 842.9992848980635
+        y: 493.78235564967474
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1771170211639017711702116390'
+          - result
+        desc: Context từ Query refined => câu trả lời
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        model:
+          completion_params:
+            response_format: text
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 84fc81ce-eac8-40b8-8107-4cf9549c8462
+          role: system
+          text: "Bạn là tác tử tạo bản nháp câu trả lời trong hệ Agentic RAG giáo\
+            \ dục.\n\nNgữ cảnh kiến thức:\n<context>\n{{#context#}}\n</context>\n\n\
+            Câu hỏi của người dùng:\n{{{#17711702116390.refined_query#}}}\n\nNhiệm\
+            \ vụ:\n- Viết một bản nháp câu trả lời dựa CHỈ trên nội dung trong ngữ\
+            \ cảnh.\n- Trình bày rõ ràng, mạch lạc, đúng trọng tâm câu hỏi.\n- Ưu\
+            \ tiên giải thích hơn là kết luận ngắn gọn.\n- Có thể liệt kê ý, nhưng\
+            \ không cần văn phong hoàn chỉnh.\n\nRàng buộc bắt buộc:\n- KHÔNG sử dụng\
+            \ kiến thức ngoài ngữ cảnh.\n- KHÔNG suy đoán hoặc tự bổ sung thông tin.\n\
+            - Nếu ngữ cảnh không đủ để trả lời, hãy nói rõ: \"Tài liệu hiện có chưa\
+            \ đủ để trả lời đầy đủ câu hỏi này.\"\n- KHÔNG đề cập đến việc bạn sử\
+            \ dụng ngữ cảnh hay tài liệu.\n- KHÔNG xin lỗi, KHÔNG hỏi lại người dùng.\n\
+            \nMục đích của bản nháp:\n- Bản nháp này sẽ được một tác tử khác đánh\
+            \ giá và chấm điểm,\n  vì vậy ưu tiên tính trung thực và bám sát tài liệu\
+            \ hơn là sự trôi chảy ngôn ngữ.\n"
+        selected: false
+        title: DRAFT ANSWER LOP 11
+        type: llm
+        vision:
+          enabled: false
+      height: 115
+      id: '1771170211639017711702116391'
+      parentId: '17711702116390'
+      position:
+        x: 69.62377449864812
+        y: 283.59625717766465
+      positionAbsolute:
+        x: 811.3758796304364
+        y: 712.3786128273393
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1771170211639017711702116390'
+          - result
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 57120302-11c7-4de5-bb64-7b0337f37ea8
+          role: system
+          text: "Bạn là agent đánh giá câu trả lời của hệ RAG giáo dục.\n\nCâu hỏi\
+            \ gốc của học sinh:\n{{{#sys.query#}}}\n\nCâu hỏi đã được tinh chỉnh:\n\
+            {{#17711702116390.refined_query#}}}\n\nTài liệu truy hồi:\n{{#context#}}\n\
+            \nCâu trả lời dự thảo:\n{{#1771170211639017711702116391.text#}}\n\nHãy\
+            \ đánh giá theo các tiêu chí:\n1. Relevance (0–10): mức độ liên quan tài\
+            \ liệu\n2. Completeness (0–10): trả lời đủ ý chưa\n3. Hallucination (0–10):\
+            \ mức độ suy đoán / không có trong tài liệu\n\nQuy tắc:\n- Hallucination\
+            \ ≥ 3 → FAIL\n- Relevance < 7 → FAIL\n- Completeness < 7 → FAIL\n\nTrả\
+            \ về JSON CHUẨN:\n\n{\n  \"relevance\": number,\n  \"completeness\": number,\n\
+            \  \"hallucination\": number,\n  \"decision\": \"PASS\" | \"RETRY\",\n\
+            \  \"reason\": \"giải thích ngắn gọn\"\n}\n"
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              completeness:
+                type: number
+              decision:
+                enum:
+                - PASS
+                - RETRY
+                type: string
+              hallucination:
+                type: number
+              reason:
+                type: string
+              relevance:
+                type: number
+            required: []
+            type: object
+        structured_output_enabled: true
+        title: TỰ ĐÁNH GIÁ LỚP 11
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1771170211639017711702116392'
+      parentId: '17711702116390'
+      position:
+        x: 409.39246188743596
+        y: 69.57369530786616
+      positionAbsolute:
+        x: 1151.1445670192243
+        y: 498.3560509575409
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: f791a5a3-eca7-4c9f-84ed-5bfb5c235210
+            value: PASS
+            varType: string
+            variable_selector:
+            - '1771170211639017711702116392'
+            - structured_output
+            - decision
+          id: 'true'
+          logical_operator: and
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        selected: false
+        title: IF/ELSE 11
+        type: if-else
+      height: 123
+      id: '1771170211639017711702116393'
+      parentId: '17711702116390'
+      position:
+        x: 385.63753315914005
+        y: 275.7277806383338
+      positionAbsolute:
+        x: 1127.3896382909284
+        y: 704.5101362880085
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Nếu câu trả lời chưa đủ thuyết phục, thì dùng Nâng cao câu hỏi
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: a02c12c7-e83a-4c2c-9fc7-1cbc5171df88
+          role: system
+          text: 'Câu hỏi ban đầu:
+
+            {{#sys.query#}}
+
+
+            Câu hỏi tăng cường:
+
+            {{#17711702116390.refined_query#}}
+
+
+            Lý do thất bại:
+
+            {{#1771170211639017711702116392.structured_output.reason#}}
+
+
+            Hãy viết lại câu hỏi rõ ràng hơn để truy hồi tài liệu tốt hơn, ưu tiên
+            nâng cấp câu hỏi tăng cường.
+
+            Chỉ trả về 1 câu hỏi.'
+        selected: false
+        structured_output_enabled: false
+        title: NÂNG CAO CÂU HỎI 11
+        type: llm
+        vision:
+          enabled: false
+      height: 131
+      id: '1771170211639017711702116394'
+      parentId: '17711702116390'
+      position:
+        x: 696.3569080976065
+        y: 75.43765147338968
+      positionAbsolute:
+        x: 1438.1090132293948
+        y: 504.2200071230644
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: Nếu retry, loop +1, query được refined bằng query từ Nâng cao câu hỏi
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771170211639017711702116394'
+          - text
+          variable_selector:
+          - '17711702116390'
+          - refined_query
+          write_mode: over-write
+        - input_type: constant
+          operation: +=
+          value: 1
+          variable_selector:
+          - '17711702116390'
+          - loop_count
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771170211639017711702116396'
+          - text
+          variable_selector:
+          - '17711702116390'
+          - answer
+          write_mode: over-write
+        loop_id: '17711702116390'
+        selected: false
+        title: Variable Assigner 2
+        type: assigner
+        version: '2'
+      height: 179
+      id: '1771170211639017711702116395'
+      parentId: '17711702116390'
+      position:
+        x: 983.6632728904406
+        y: 65.00000000000011
+      positionAbsolute:
+        x: 1725.4153780222289
+        y: 493.78235564967486
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 0ca8fa6b-3280-4473-a90f-8f30c7b49b23
+          role: system
+          text: 'Câu hỏi ban đầu:
+
+            {{#sys.query#}}
+
+
+            Câu hỏi tăng cường:
+
+            {{#17711702116390.refined_query#}}
+
+
+            Lý do thất bại:
+
+            {{#1771170211639017711702116392.structured_output.reason#}}
+
+
+            câu Trả lời phác thảo:
+
+            {{#17711702116390.answer#}}
+
+
+            Dựa trên kết quả truy hồi và phân tích thông tin, hãy xây dựng một bản
+            phân tích toàn diện hơn về chủ đề được đặt ra.
+
+            Phân tích cần làm rõ các nội dung quan trọng, những nhận định và kết luận
+            chính, đồng thời chỉ ra các vấn đề còn chưa đầy đủ hoặc còn tồn tại sự
+            không chắc chắn (nếu có).
+
+            Các lập luận phải bám sát nội dung tài liệu đã truy hồi, tránh suy đoán
+            chủ quan. Khi cần thiết, hãy nêu rõ nguồn hoặc căn cứ thông tin.
+
+            Bài phân tích cần được trình bày chi tiết, có chiều sâu, logic rõ ràng
+            và mang tính tổng hợp cao. Độ dài văn bản dự kiến tương đối lớn nhằm đảm
+            bảo phản ánh đầy đủ nội dung của chủ đề.'
+        selected: false
+        title: NÂNG CAO CÂU TRẢ LỜI 11
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1771170211639017711702116396'
+      parentId: '17711702116390'
+      position:
+        x: 690.8365318090619
+        y: 219.54521546824037
+      positionAbsolute:
+        x: 1432.5886369408502
+        y: 648.3275711179151
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1771170211639start
+      parentId: '17711702116390'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 765.7521051317883
+        y: 496.78235564967474
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        answer: 'Câu hỏi GỐC:
+
+          {{#sys.query#}}
+
+          Câu hỏi cuối cùng:
+
+          {{#17711702116390.final_query#}}
+
+          Câu TL cuối cùng:
+
+          {{#17711702116390.final_answer#}}
+
+          Số lần tự đánh giá: {{#17711702116390.loop_count#}}'
+        selected: false
+        title: Trả lời Cuối lớp 11
+        type: answer
+        variables: []
+      height: 204
+      id: '17711702802200'
+      position:
+        x: 2144.6676707389647
+        y: 577.6860422866754
+      positionAbsolute:
+        x: 2144.6676707389647
+        y: 577.6860422866754
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        break_conditions:
+        - comparison_operator: ≥
+          id: d8283cec-4703-4618-84d9-b9807633fa5e
+          numberVarType: constant
+          value: '2'
+          varType: number
+          variable_selector:
+          - '17711727933590'
+          - loop_count
+        error_handle_mode: terminated
+        height: 480
+        logical_operator: and
+        loop_count: 100
+        loop_variables:
+        - id: 9fc4fcd3-baa6-43f1-9a4f-e391660abb8f
+          label: loop_count
+          value: '1'
+          value_type: constant
+          var_type: number
+        - id: 72a6c75b-ab33-4f19-adce-ddcfa2d08322
+          label: refined_query
+          value:
+          - '17723634762510'
+          - text
+          value_type: variable
+          var_type: string
+        - id: c92f4797-6ca4-4a12-9cb1-4e51cf01b8f6
+          label: answer
+          value: no answer
+          value_type: constant
+          var_type: string
+        - id: cd0d02b3-d6a5-4137-8508-4fdfd2a6c337
+          label: final_query
+          value:
+          - '17723634762510'
+          - text
+          value_type: variable
+          var_type: string
+        - id: 795a3142-3131-43be-bf2f-647da0713f1f
+          label: final_answer
+          value: no answer
+          value_type: constant
+          var_type: string
+        selected: false
+        start_node_id: 1771172793359start
+        title: LOOP LOP 12
+        type: loop
+        width: 1319
+      height: 480
+      id: '17711727933590'
+      position:
+        x: 741.7521051317883
+        y: 973.0909293496741
+      positionAbsolute:
+        x: 741.7521051317883
+        y: 973.0909293496741
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1319
+      zIndex: 1
+    - data:
+        dataset_ids:
+        - PUlgNZDEUP+loE29DMzzlk7uCbDSRC0K5zP8kecv+fiFePeqtEI8cRf2r3k3XZyY
+        desc: Câu hỏi sâu sắc hơn => thông tin thông minh hơn
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: text-embedding-3-small
+              embedding_provider_name: langgenius/openai/openai
+              vector_weight: 0.7
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '17711727933590'
+        - refined_query
+        retrieval_mode: multiple
+        selected: false
+        title: Kiến thức lớp 12
+        type: knowledge-retrieval
+      height: 133
+      id: '1771172793359017711727933590'
+      parentId: '17711727933590'
+      position:
+        x: 101.24717976627517
+        y: 65
+      positionAbsolute:
+        x: 842.9992848980635
+        y: 1038.090929349674
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1771172793359017711727933590'
+          - result
+        desc: Context từ Query refined => câu trả lời
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        model:
+          completion_params:
+            response_format: text
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 84fc81ce-eac8-40b8-8107-4cf9549c8462
+          role: system
+          text: "Bạn là tác tử tạo bản nháp câu trả lời trong hệ Agentic RAG giáo\
+            \ dục.\n\nNgữ cảnh kiến thức:\n<context>\n{{#context#}}\n</context>\n\n\
+            Câu hỏi của người dùng:\n{{#17711727933590.refined_query#}}\n\nNhiệm vụ:\n\
+            - Viết một bản nháp câu trả lời dựa CHỈ trên nội dung trong ngữ cảnh.\n\
+            - Trình bày rõ ràng, mạch lạc, đúng trọng tâm câu hỏi.\n- Ưu tiên giải\
+            \ thích hơn là kết luận ngắn gọn.\n- Có thể liệt kê ý, nhưng không cần\
+            \ văn phong hoàn chỉnh.\n\nRàng buộc bắt buộc:\n- KHÔNG sử dụng kiến thức\
+            \ ngoài ngữ cảnh.\n- KHÔNG suy đoán hoặc tự bổ sung thông tin.\n- Nếu\
+            \ ngữ cảnh không đủ để trả lời, hãy nói rõ: \"Tài liệu hiện có chưa đủ\
+            \ để trả lời đầy đủ câu hỏi này.\"\n- KHÔNG đề cập đến việc bạn sử dụng\
+            \ ngữ cảnh hay tài liệu.\n- KHÔNG xin lỗi, KHÔNG hỏi lại người dùng.\n\
+            \nMục đích của bản nháp:\n- Bản nháp này sẽ được một tác tử khác đánh\
+            \ giá và chấm điểm,\n  vì vậy ưu tiên tính trung thực và bám sát tài liệu\
+            \ hơn là sự trôi chảy ngôn ngữ.\n"
+        selected: false
+        title: DRAFT ANSWER LOP 12
+        type: llm
+        vision:
+          enabled: false
+      height: 115
+      id: '1771172793359017711727933591'
+      parentId: '17711727933590'
+      position:
+        x: 69.62377449864812
+        y: 283.59625717766465
+      positionAbsolute:
+        x: 811.3758796304364
+        y: 1256.6871865273388
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1771172793359017711727933590'
+          - result
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 57120302-11c7-4de5-bb64-7b0337f37ea8
+          role: system
+          text: "Bạn là agent đánh giá câu trả lời của hệ RAG giáo dục.\n\nCâu hỏi\
+            \ gốc của học sinh:\n{{{#sys.query#}}}\n\nCâu hỏi đã được tinh chỉnh:\n\
+            {{#17711727933590.refined_query#}}}\n\nTài liệu truy hồi:\n{{#context#}}\n\
+            \nCâu trả lời dự thảo:\n{{#1771172793359017711727933591.text#}}\n\nHãy\
+            \ đánh giá theo các tiêu chí:\n1. Relevance (0–10): mức độ liên quan tài\
+            \ liệu\n2. Completeness (0–10): trả lời đủ ý chưa\n3. Hallucination (0–10):\
+            \ mức độ suy đoán / không có trong tài liệu\n\nQuy tắc:\n- Hallucination\
+            \ ≥ 3 → FAIL\n- Relevance < 7 → FAIL\n- Completeness < 7 → FAIL\n\nTrả\
+            \ về JSON CHUẨN:\n\n{\n  \"recommended_query\":{{#17711727933590.refined_query#}},\n\
+            \  \"relevance\": number,\n  \"completeness\": number,\n  \"hallucination\"\
+            : number,\n  \"decision\": \"PASS\" | \"RETRY\",\n  \"reason\": \"giải\
+            \ thích ngắn gọn\"\n}\n"
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              completeness:
+                type: number
+              decision:
+                enum:
+                - PASS
+                - RETRY
+                type: string
+              hallucination:
+                type: number
+              reason:
+                type: string
+              relevance:
+                type: number
+            required: []
+            type: object
+        structured_output_enabled: true
+        title: TỰ ĐÁNH GIÁ LỚP 12
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1771172793359017711727933592'
+      parentId: '17711727933590'
+      position:
+        x: 409.39246188743596
+        y: 69.57369530786616
+      positionAbsolute:
+        x: 1151.1445670192243
+        y: 1042.6646246575401
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: f791a5a3-eca7-4c9f-84ed-5bfb5c235210
+            value: PASS
+            varType: string
+            variable_selector:
+            - '1771172793359017711727933592'
+            - structured_output
+            - decision
+          id: 'true'
+          logical_operator: and
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        selected: false
+        title: IF/ELSE 3
+        type: if-else
+      height: 123
+      id: '1771172793359017711727933593'
+      parentId: '17711727933590'
+      position:
+        x: 385.63753315914005
+        y: 275.7277806383338
+      positionAbsolute:
+        x: 1127.3896382909284
+        y: 1248.8187099880079
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Nếu câu trả lời chưa đủ thuyết phục, thì dùng Nâng cao câu hỏi
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: a02c12c7-e83a-4c2c-9fc7-1cbc5171df88
+          role: system
+          text: 'Câu hỏi ban đầu:
+
+            {{#sys.query#}}
+
+
+            Câu hỏi tăng cường:
+
+            {{#17711727933590.refined_query#}}
+
+
+            Lý do thất bại:
+
+            {{#1771172793359017711727933592.structured_output.reason#}}
+
+
+            Hãy viết lại câu hỏi rõ ràng hơn để truy hồi tài liệu tốt hơn, ưu tiên
+            nâng cấp câu hỏi tăng cường.
+
+            Chỉ trả về 1 câu hỏi.'
+        selected: false
+        structured_output_enabled: false
+        title: NÂNG CAO CÂU HỎI LỚP 12
+        type: llm
+        vision:
+          enabled: false
+      height: 131
+      id: '1771172793359017711727933594'
+      parentId: '17711727933590'
+      position:
+        x: 714.3503206316102
+        y: 65
+      positionAbsolute:
+        x: 1456.1024257633985
+        y: 1038.090929349674
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: Nếu retry, loop +1, query được refined bằng query từ Nâng cao câu hỏi
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771172793359017711727933594'
+          - text
+          variable_selector:
+          - '17711727933590'
+          - refined_query
+          write_mode: over-write
+        - input_type: constant
+          operation: +=
+          value: 1
+          variable_selector:
+          - '17711727933590'
+          - loop_count
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771172793359017711727933596'
+          - text
+          variable_selector:
+          - '17711727933590'
+          - answer
+          write_mode: over-write
+        loop_id: '17711727933590'
+        selected: false
+        title: Variable Assigner 3
+        type: assigner
+        version: '2'
+      height: 179
+      id: '1771172793359017711727933595'
+      parentId: '17711727933590'
+      position:
+        x: 1025.64790213645
+        y: 72.99707223733515
+      positionAbsolute:
+        x: 1767.4000072682384
+        y: 1046.0880015870093
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 0ca8fa6b-3280-4473-a90f-8f30c7b49b23
+          role: system
+          text: 'Câu hỏi ban đầu:
+
+            {{#sys.query#}}
+
+
+            Câu hỏi tăng cường:
+
+            {{#17711727933590.refined_query#}}
+
+
+            Lý do thất bại:
+
+            {{#1771172793359017711727933592.structured_output.reason#}}
+
+
+            câu Trả lời phác thảo:
+
+            {{#1771172793359017711727933591.text#}}
+
+
+            Dựa trên kết quả truy hồi và phân tích thông tin, hãy xây dựng một bản
+            phân tích toàn diện hơn về chủ đề được đặt ra.
+
+            Phân tích cần làm rõ các nội dung quan trọng, những nhận định và kết luận
+            chính, đồng thời chỉ ra các vấn đề còn chưa đầy đủ hoặc còn tồn tại sự
+            không chắc chắn (nếu có).
+
+            Các lập luận phải bám sát nội dung tài liệu đã truy hồi, tránh suy đoán
+            chủ quan. Khi cần thiết, hãy nêu rõ nguồn hoặc căn cứ thông tin.
+
+            Bài phân tích cần được trình bày chi tiết, có chiều sâu, logic rõ ràng
+            và mang tính tổng hợp cao. Độ dài văn bản dự kiến tương đối lớn nhằm đảm
+            bảo phản ánh đầy đủ nội dung của chủ đề.'
+        selected: false
+        title: NÂNG CAO CÂU TRẢ LỜI 12
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1771172793359017711727933596'
+      parentId: '17711727933590'
+      position:
+        x: 718.8262846397349
+        y: 209.54887517157113
+      positionAbsolute:
+        x: 1460.5783897715232
+        y: 1182.6398045212452
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1771172793359start
+      parentId: '17711727933590'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 765.7521051317883
+        y: 1041.090929349674
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        answer: 'Câu hỏi GỐC:
+
+          {{#sys.query#}}
+
+          Câu hỏi cuối cùng:
+
+          {{#17711727933590.final_query#}}
+
+          Câu TL cuối cùng:
+
+          {{#17711727933590.final_answer#}}
+
+          Số lần tự đánh giá: {{#17711727933590.loop_count#}}'
+        selected: false
+        title: Trả lời Cuối lớp 12
+        type: answer
+        variables: []
+      height: 204
+      id: '17711728726330'
+      position:
+        x: 2144.6676707389647
+        y: 1073.3145645861166
+      positionAbsolute:
+        x: 2144.6676707389647
+        y: 1073.3145645861166
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17711727933590'
+          - refined_query
+          variable_selector:
+          - '17711727933590'
+          - final_query
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771172793359017711727933591'
+          - text
+          variable_selector:
+          - '17711727933590'
+          - final_answer
+          write_mode: over-write
+        loop_id: '17711727933590'
+        selected: false
+        title: NẾU PASS
+        type: assigner
+        version: '2'
+      height: 109
+      id: '1771175141803'
+      parentId: '17711727933590'
+      position:
+        x: 708.8299443430658
+        y: 345.54521546824026
+      positionAbsolute:
+        x: 1450.582049474854
+        y: 1318.6361448179143
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17711727933590'
+          - refined_query
+          variable_selector:
+          - '17711727933590'
+          - final_query
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17711727933590'
+          - answer
+          variable_selector:
+          - '17711727933590'
+          - final_answer
+          write_mode: over-write
+        loop_id: '17711727933590'
+        selected: false
+        title: STRONG INFORMATION
+        type: assigner
+        version: '2'
+      height: 109
+      id: '1771176024281'
+      parentId: '17711727933590'
+      position:
+        x: 1025.7584251770493
+        y: 342.8982602473959
+      positionAbsolute:
+        x: 1767.5105303088376
+        y: 1315.98918959707
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17711702116390'
+          - refined_query
+          variable_selector:
+          - '17711702116390'
+          - final_query
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771170211639017711702116391'
+          - text
+          variable_selector:
+          - '17711702116390'
+          - final_answer
+          write_mode: over-write
+        loop_id: '17711702116390'
+        selected: false
+        title: Variable Assigner 6
+        type: assigner
+        version: '2'
+      height: 109
+      id: '1771176478113'
+      parentId: '17711702116390'
+      position:
+        x: 690.8365318090619
+        y: 345.5452154682404
+      positionAbsolute:
+        x: 1432.5886369408502
+        y: 774.3275711179151
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17711702116390'
+          - refined_query
+          variable_selector:
+          - '17711702116390'
+          - final_query
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17711702116390'
+          - answer
+          variable_selector:
+          - '17711702116390'
+          - final_answer
+          write_mode: over-write
+        loop_id: '17711702116390'
+        selected: false
+        title: Variable Assigner 7
+        type: assigner
+        version: '2'
+      height: 109
+      id: '1771176654922'
+      parentId: '17711702116390'
+      position:
+        x: 1009.7911768462129
+        y: 345.6838186496507
+      positionAbsolute:
+        x: 1751.5432819780012
+        y: 774.4661742993254
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771152486757'
+          - refined_query
+          variable_selector:
+          - '1771152486757'
+          - final_query
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771153591427'
+          - text
+          variable_selector:
+          - '1771152486757'
+          - final_answer
+          write_mode: over-write
+        loop_id: '1771152486757'
+        selected: false
+        title: Variable Assigner 8
+        type: assigner
+        version: '2'
+      height: 109
+      id: '1771176765417'
+      parentId: '1771152486757'
+      position:
+        x: 692.0270440871052
+        y: 313
+      positionAbsolute:
+        x: 1433.7791492188935
+        y: 223.60188554156719
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771152486757'
+          - refined_query
+          variable_selector:
+          - '1771152486757'
+          - final_query
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771152486757'
+          - answer
+          variable_selector:
+          - '1771152486757'
+          - final_answer
+          write_mode: over-write
+        loop_id: '1771152486757'
+        selected: false
+        title: Variable Assigner 9
+        type: assigner
+        version: '2'
+      height: 109
+      id: '1771176858986'
+      parentId: '1771152486757'
+      position:
+        x: 988.3663465711625
+        y: 313
+      positionAbsolute:
+        x: 1730.1184517029508
+        y: 223.60188554156719
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711727933590'
+        selected: false
+        title: Exit Loop
+        type: loop-end
+      height: 53
+      id: '1771177567157'
+      parentId: '17711727933590'
+      position:
+        x: 1014.463499027733
+        y: 271.05734443256347
+      positionAbsolute:
+        x: 1756.2156041595213
+        y: 1244.1482737822375
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 243
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '17711702116390'
+        selected: false
+        title: Exit Loop 2
+        type: loop-end
+      height: 53
+      id: '1771177584103'
+      parentId: '17711702116390'
+      position:
+        x: 1003.7371958630633
+        y: 271.0573444325636
+      positionAbsolute:
+        x: 1745.4893009948516
+        y: 699.8397000822383
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 243
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        selected: false
+        title: Exit Loop 3
+        type: loop-end
+      height: 53
+      id: '1771177593096'
+      parentId: '1771152486757'
+      position:
+        x: 1023
+        y: 241.95588036179828
+      positionAbsolute:
+        x: 1764.7521051317883
+        y: 152.55776590336546
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 243
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Nếu câu trả lời chưa đủ thuyết phục, thì dùng Nâng cao câu hỏi
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771152486757'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: a02c12c7-e83a-4c2c-9fc7-1cbc5171df88
+          role: system
+          text: 'Câu hỏi ban đầu:
+
+            {{#sys.query#}}
+
+
+            Hãy viết lại câu hỏi rõ ràng hơn để truy hồi tài liệu tốt hơn, giữ thông
+            tin lớp nếu có.
+
+            Chỉ trả về 1 câu hỏi.'
+        selected: false
+        structured_output_enabled: false
+        title: Nâng Cao Câu Hỏi Ban Đầu
+        type: llm
+        vision:
+          enabled: false
+      height: 131
+      id: '17723634762510'
+      position:
+        x: 253.69238377000988
+        y: 237.98743611692117
+      positionAbsolute:
+        x: 253.69238377000988
+        y: 237.98743611692117
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    viewport:
+      x: -229.21631378852157
+      y: 167.5301926239547
+      zoom: 0.4844084978223438
+  rag_pipeline_variables: []
